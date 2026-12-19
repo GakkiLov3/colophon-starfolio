@@ -490,3 +490,6 @@ body.sf-body {
   .sf-journal-item time { grid-column: 1 / -1; }
   .sf-footer-poster { font-size: clamp(2.2rem, 16vw, 4rem); }
 }
+
+/* clean starfolio hero (no constructivist shapes) */
+.sf-hero .sf-shape { display: none !important; }
