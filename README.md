@@ -1,27 +1,24 @@
-# Starfolio（Colophon 适配版）
+# Starfolio for Colophon
 
-构成主义 / 粗体海报风作品集主题，源自 [MiraHikari/astro-constructivist](https://github.com/MiraHikari/astro-constructivist)（MIT）。为 Colophon 重新以 Astro 5 + 原生 CSS 构建，不携带 React 岛，不打包 woff / ttf 字体（仅系统字体栈）。
+极简开发者作品集 / 个人主页主题，Colophon 0.6.5 适配版，并在后续人工审核中按上游视觉**重新对齐**。上游为 [webrating/starfolio](https://github.com/webrating/starfolio)（MIT；Astro + React + Tailwind 4 + shadcn/ui，演示站 <https://astro-portfolio-template.stackrater.io/>）；本主题以 `themes/template` 的共享层 + Astro 5 + 原生 CSS + 原生 JS 重建，不引入 React 岛、Tailwind 或 shadcn 运行时。
 
 ## 保留的视觉与能力
 
-- 奶油纸色 `#f2eadb` / 炭黑 `#121110` 的构成主义版画气质：超大 Impact 风展示字、镂空描边标题、红色圆形与倾斜黑块几何、黑底滚动 marquee、粗边卡片与偏移硬阴影、等宽编号索引。
-- `themeColorHue`（默认 10 朱红；可用 220 蓝 / 145 绿 / 330 粉 / 24 橙 / 65 荧光黄绿）同时驱动主色按钮、marquee 符号、区块编号、下划线、链接强调与 hero 圆形；明暗模式均由同一色相生成。
-- 作品 case file：`/projects/` 海报卡片列表、`/projects/<slug>/` 详情页左侧项目元信息（本地化时段、编号、外链）+ 完整 Markdown 正文、封面真实宽高、分享、返回；未设置封面的项目用编号版式占位。
-- 动效：marquee 滚动、几何漂浮、卡片 hover 抬升、`IntersectionObserver` 章节显现（均为 CSS transition / animation，`prefers-reduced-motion` 下静止）；打印样式输出无 chrome 的可打印 dossier。
-- 明暗切换（`localStorage["colophon.theme"]` / 跟随系统，`◐` 按钮）、响应式 nav、⌘/Ctrl + K 聚焦搜索。
-- 完整 Colophon 地板：`/notes/` 365 天热力图时间线（无搜索 / 分享）、纯双时间线 `/archive/`、共享搜索（顶栏 SearchBox + `/search/` 页，索引文章 + 作品，排除小笺 / 草稿）、文章 / 作品分享 + 本地 SVG 二维码、GitHub 卡片 best-effort、KaTeX、逐条译文与 About 译文、双语外壳、内容卡片、`Powered by Colophon`。
-- `.site.json`：`themeColorHue`（默认 10）、`postsPerPage`、`features.rss`、`features.katex`；不声明阅读时间 / 字数统计 / 站点统计等额外能力。
-
-## 与上游的差异
-
-上游单文件 `cv.json` 的 profile / projects / 文案 / 导航 / SEO / 六套配色已拆分到 Colophon 固定内容模型：`profile.json`、`projects/*.md`、`site.json` 与 `menu` / 主题选项；不保留独立相册页（图片灯箱样式保留在正文 Markdown 能力中）。上游命令面板 / PosterStudio / PixelGlobe / 自定义光标 / Loader 等重型交互未移植；Cmd+K 接入共享搜索地板。
+- **与上游一致的单栏极简作品集**：居中的 `max-width` 阅读栏、Outfit + Geist Mono 可变字体（本地打包 woff2，中文回退系统字体）、shadcn 风格的 oklch 单色明暗配色、顶部淡点阵网格（微弱呼吸动画，`prefers-reduced-motion` 下静止）。
+- **首屏与区块**：`Hi, I'm … / 你好，我是…` 大标题 + 圆头像 hero；About 简介与「更多关于我」；居中徽标 + 贯穿分割线的 `My Projects / Check out my latest work` 标题；双列项目卡片（16:10 封面、右上黑色胶囊「查看详情 / 访问网站」、编辑式标题行 + ↗、本地化起止时段、简介与标签 chips）；Latest writing 文章列表；Topics 标签；带点阵底纹与顶部居中徽标的 `Get in Touch / 保持联系` 联系卡片。
+- **标志性悬浮 Dock**：底部居中的毛玻璃胶囊图标栏，含首页 / 文章 / 作品 / 小笺 / 归档 / 标签 / 关于 / 搜索、个人社交链接与主题切换，hover / focus 显示本地化 tooltip；移动端收起次要入口并保持单行可滚动。
+- **页脚与底色**：简洁脚注导航、带间隔的内容计数（文章 / 作品 / 小笺）、语言切换、RSS、站点地图与 `Powered by Colophon`；不输出任何巨型装饰字或上游残留的 poster 区块。
+- `themeColorHue`（默认 262 紫罗兰，number 0–360）驱动强调色、当前 Dock 图标、hover 链接、聚焦环、选区与标签描边；浅色 / 深色分别校准对比度。
+- 选项：`themeColorHue`、`postsPerPage`、`features.rss`、`features.katex`。
+- 完整 Colophon 地板：文章 / 作品 / 小笺（365 天热力图）/ 标签 / 纯双时间线归档 / About / 搜索（Dock 入口 + `/search/` + ⌘/Ctrl+K）/ 文章与作品分享 + 本地 SVG 二维码 / GitHub 卡片 best-effort / 逐条译文 + `about.en.md` + 双语外壳 / 内容卡片 / `Powered by Colophon` / KaTeX。
+- 内容模型映射：上游 `resume` 中的个人资料、项目与文章分别落到 `profile.json`、`projects/*.md`、`posts/*.md` 与小笺；不保留独立简历弹窗、shadcn 交互岛与表单提交服务。
 
 ## 开发
 
 ```bash
 pnpm install
-pnpm build      # node src/_colophon/build-multilingual.mjs
-pnpm check      # astro check
+pnpm build        # 经 src/_colophon/build-multilingual.mjs 构建全部语言
+pnpm check        # astro check
 ```
 
-共享层由 `colophon-themes/scripts/sync-kit.mjs` 同步到 `src/_colophon/`；修改 `_shared` 后运行 `pnpm sync:kit:check` 与 `pnpm check:theme starfolio`。
+字体文件位于 `src/assets/fonts/`（Outfit、Geist Mono，SIL Open Font License 1.1）；修改共享层后运行 `pnpm sync:kit:check` 与 `pnpm check:theme starfolio`。
